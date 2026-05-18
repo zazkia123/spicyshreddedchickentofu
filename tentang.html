@@ -1,0 +1,444 @@
+<!-- =========================
+FILE : tentang.html
+========================= -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang - Shredded Spicy Chicken Tofu</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ICON -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#fffaf7;
+      overflow-x:hidden;
+      color:#222;
+    }
+
+    /* NAVBAR */
+    nav{
+      width:100%;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:#7a1f11;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    /* LOGO */
+    .logo-container{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo-img{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid #ffb347;
+      box-shadow:0 0 15px rgba(255,179,71,0.5);
+      transition:0.4s;
+    }
+
+    .logo-img:hover{
+      transform:scale(1.08) rotate(5deg);
+    }
+
+    .logo{
+      color:white;
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:#ffb347;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:2px;
+      background:#ffb347;
+      left:0;
+      bottom:-5px;
+      transition:0.4s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .nav-links a:hover{
+      color:#ffb347;
+    }
+
+    .menu-btn{
+      display:none;
+      color:white;
+      font-size:24px;
+      cursor:pointer;
+    }
+
+    /* HERO */
+    .hero{
+      height:60vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('background.png');
+
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:rgba(255,255,255,0.03);
+      animation:animateBg 6s linear infinite;
+    }
+
+    @keyframes animateBg{
+      0%{
+        backdrop-filter:blur(0px);
+      }
+
+      50%{
+        backdrop-filter:blur(2px);
+      }
+
+      100%{
+        backdrop-filter:blur(0px);
+      }
+    }
+
+    .hero h1{
+      font-size:60px;
+      animation:fadeUp 1s ease;
+      z-index:2;
+    }
+
+    /* ABOUT */
+    .about{
+      padding:100px 8%;
+    }
+
+    .about-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:50px;
+      align-items:center;
+    }
+
+    .about-image img{
+      width:100%;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+      transition:0.5s;
+    }
+
+    .about-image img:hover{
+      transform:scale(1.03);
+    }
+
+    .about-text h2{
+      font-size:42px;
+      color:#7a1f11;
+      margin-bottom:20px;
+    }
+
+    .about-text p{
+      line-height:1.9;
+      color:#555;
+      margin-bottom:20px;
+      text-align:justify;
+    }
+
+    /* VISI MISI */
+    .visi-misi{
+      padding:20px 8% 100px;
+    }
+
+    .vm-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .vm-box{
+      background:white;
+      padding:35px;
+      border-radius:20px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+      transition:0.4s;
+    }
+
+    .vm-box:hover{
+      transform:translateY(-10px);
+    }
+
+    .vm-box i{
+      font-size:40px;
+      color:#ff5722;
+      margin-bottom:20px;
+    }
+
+    .vm-box h3{
+      color:#7a1f11;
+      margin-bottom:15px;
+    }
+
+    .vm-box p{
+      line-height:1.8;
+      color:#555;
+    }
+
+    /* FOOTER */
+    footer{
+      background:#7a1f11;
+      color:white;
+      text-align:center;
+      padding:30px;
+    }
+
+    footer p{
+      margin-top:10px;
+      color:#ddd;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:40px;
+      }
+
+      .about-text h2{
+        font-size:32px;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        right:-100%;
+        background:#7a1f11;
+        width:230px;
+        flex-direction:column;
+        padding:30px;
+        transition:0.5s;
+      }
+
+      .nav-links.active{
+        right:0;
+      }
+
+      .menu-btn{
+        display:block;
+      }
+
+      .logo{
+        font-size:18px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+  <!-- LOGO -->
+  <div class="logo-container">
+
+    <img src="logo.png" alt="Logo Startup" class="logo-img">
+
+    <div class="logo">
+      Shredded<span>Spicychickentofu</span>
+    </div>
+
+  </div>
+
+  <!-- MENU -->
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Beranda</a>
+    <a href="menu.html">Lihat Menu</a>
+    <a href="tentang.html">Profil Startup</a>
+    <a href="kontak.html">Kontak</a>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="menu-btn" id="menuBtn">
+    <i class="fas fa-bars"></i>
+  </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <h1>Tentang Kami</h1>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+
+  <div class="about-container">
+
+    <div class="about-image">
+      <img src="logo.png">
+    </div>
+
+    <div class="about-text">
+
+      <h2>Shredded Spicy Chicken Tofu</h2>
+
+      <p>
+        Shredded Spicy Chicken Tofu merupakan startup kuliner modern
+        yang menghadirkan inovasi makanan praktis dengan cita rasa
+        ayam suwir pedas yang khas dipadukan dengan tofu crispy premium.
+      </p>
+
+      <p>
+        Kami menghadirkan makanan yang tidak hanya lezat,
+        tetapi juga modern, higienis, dan cocok dinikmati
+        oleh semua kalangan mulai dari pelajar,
+        mahasiswa, hingga keluarga.
+      </p>
+
+      <p>
+        Dengan kualitas bahan terbaik dan harga yang terjangkau,
+        kami berkomitmen memberikan pengalaman kuliner
+        yang memuaskan dan membuat pelanggan ketagihan.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- VISI MISI -->
+<section class="visi-misi">
+
+  <div class="vm-container">
+
+    <div class="vm-box">
+
+      <i class="fas fa-bullseye"></i>
+
+      <h3>Visi</h3>
+
+      <p>
+        Menjadi startup kuliner modern terbaik
+        dengan produk inovatif dan cita rasa khas
+        yang dikenal luas oleh masyarakat.
+      </p>
+
+    </div>
+
+    <div class="vm-box">
+
+      <i class="fas fa-rocket"></i>
+
+      <h3>Misi</h3>
+
+      <p>
+        Menyediakan makanan berkualitas,
+        higienis, lezat, dan terjangkau
+        serta memberikan pelayanan terbaik
+        kepada seluruh pelanggan.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <h2>Shredded Spicy Chicken Tofu</h2>
+
+  <p>
+    Pedas, Gurih, dan Bikin Ketagihan 🔥
+  </p>
+
+</footer>
+
+<!-- SCRIPT -->
+<script>
+
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.onclick = () => {
+  navLinks.classList.toggle('active');
+}
+
+</script>
+
+</body>
+</html>

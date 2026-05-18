@@ -1,0 +1,841 @@
+<!-- =========================
+FILE : index.html
+========================= -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shredded Spicy Chicken Tofu</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ICON -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#fffaf7;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    nav{
+      width:100%;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:#7a1f11;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    .logo-container{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo-img{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid #ffb347;
+      box-shadow:0 0 15px rgba(255,179,71,0.6);
+      transition:0.4s;
+    }
+
+    .logo-img:hover{
+      transform:rotate(8deg) scale(1.08);
+    }
+
+    .logo{
+      color:white;
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:#ffb347;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:2px;
+      background:#ffb347;
+      left:0;
+      bottom:-5px;
+      transition:0.4s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .nav-links a:hover{
+      color:#ffb347;
+    }
+
+    .menu-btn{
+      display:none;
+      color:white;
+      font-size:24px;
+      cursor:pointer;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:120px 8%;
+      color:white;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('background.png');
+
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+
+    .hero-content{
+      z-index:2;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero h1{
+      font-size:65px;
+      margin-bottom:20px;
+      text-shadow:0 5px 15px rgba(0,0,0,0.4);
+    }
+
+    .hero p{
+      max-width:700px;
+      margin:auto;
+      font-size:18px;
+      line-height:1.8;
+    }
+
+    .hero-btn{
+      margin-top:35px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 32px;
+      border:none;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      display:inline-block;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:#ff5722;
+      color:white;
+      box-shadow:0 10px 25px rgba(255,87,34,0.4);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-5px);
+      background:#ff784e;
+    }
+
+    .btn-secondary{
+      background:white;
+      color:#7a1f11;
+    }
+
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#7a1f11;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+    }
+
+    /* BEST SELLER */
+    .best-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .best-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+      transition:0.4s;
+    }
+
+    .best-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .best-card img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .best-content{
+      padding:25px;
+    }
+
+    .best-content h3{
+      color:#7a1f11;
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:#ff5722;
+      font-size:22px;
+      font-weight:700;
+      margin-top:15px;
+    }
+
+    /* SARAN */
+    .suggestion-box{
+      background:white;
+      padding:50px;
+      border-radius:25px;
+      box-shadow:0 5px 25px rgba(0,0,0,0.08);
+      text-align:center;
+    }
+
+    .suggestion-box h2{
+      color:#7a1f11;
+      font-size:40px;
+      margin-bottom:15px;
+    }
+
+    .suggestion-box p{
+      color:#666;
+      margin-bottom:30px;
+    }
+
+    #suggestionForm{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+      max-width:700px;
+      margin:auto;
+    }
+
+    #suggestionForm input,
+    #suggestionForm textarea{
+      padding:18px;
+      border-radius:15px;
+      border:1px solid #ddd;
+      outline:none;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    #suggestionForm input:focus,
+    #suggestionForm textarea:focus{
+      border-color:#ff5722;
+      box-shadow:0 0 10px rgba(255,87,34,0.2);
+    }
+
+    #suggestionForm button{
+      border:none;
+    }
+
+    /* NOTIFIKASI */
+    .notif{
+      position:fixed;
+      top:30px;
+      right:-500px;
+      background:linear-gradient(135deg,#25d366,#1ebe5d);
+      color:white;
+      padding:18px 28px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      gap:15px;
+      font-weight:500;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      z-index:9999;
+      opacity:0;
+    }
+
+    .notif.show{
+      animation:slideIn 0.8s forwards,
+                pulse 1.5s infinite;
+    }
+
+    .notif.hide{
+      animation:slideOut 0.7s forwards;
+    }
+
+    .notif i{
+      font-size:28px;
+      animation:rotateIcon 1s infinite alternate;
+    }
+
+    @keyframes slideIn{
+      0%{
+        right:-500px;
+        opacity:0;
+        transform:scale(0.7);
+      }
+
+      70%{
+        right:40px;
+        opacity:1;
+        transform:scale(1.05);
+      }
+
+      100%{
+        right:30px;
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    @keyframes slideOut{
+      0%{
+        right:30px;
+        opacity:1;
+      }
+
+      100%{
+        right:-500px;
+        opacity:0;
+      }
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+
+      50%{
+        transform:scale(1.03);
+      }
+
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    @keyframes rotateIcon{
+      from{
+        transform:rotate(-10deg);
+      }
+
+      to{
+        transform:rotate(10deg);
+      }
+    }
+
+    /* REVIEW */
+    .review-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .review-card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+      animation:fadeCard 0.7s ease;
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .review-card::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:6px;
+      background:linear-gradient(to right,#ff5722,#ffb347);
+      top:0;
+      left:0;
+    }
+
+    .review-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .review-header{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-bottom:20px;
+    }
+
+    .review-icon{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      background:#ff5722;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .review-name{
+      font-size:20px;
+      font-weight:600;
+      color:#7a1f11;
+    }
+
+    .review-text{
+      color:#555;
+      line-height:1.8;
+    }
+
+    footer{
+      background:#7a1f11;
+      color:white;
+      text-align:center;
+      padding:40px;
+    }
+
+    footer h2{
+      margin-bottom:10px;
+    }
+
+    .social-icons{
+      margin-top:20px;
+      display:flex;
+      justify-content:center;
+      gap:18px;
+    }
+
+    .social-icons a{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:white;
+      color:#7a1f11;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-decoration:none;
+      transition:0.4s;
+    }
+
+    .social-icons a:hover{
+      background:#ffb347;
+      transform:translateY(-5px);
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeCard{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:38px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        right:-100%;
+        background:#7a1f11;
+        width:230px;
+        flex-direction:column;
+        padding:30px;
+        transition:0.5s;
+      }
+
+      .nav-links.active{
+        right:0;
+      }
+
+      .menu-btn{
+        display:block;
+      }
+
+      .suggestion-box{
+        padding:30px;
+      }
+
+      .logo{
+        font-size:18px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+  <div class="logo-container">
+
+    <img src="logo.png" class="logo-img">
+
+    <div class="logo">
+      Shredded<span>Spicychickentofu</span>
+    </div>
+
+  </div>
+
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Beranda</a>
+    <a href="menu.html">Lihat Menu</a>
+    <a href="tentang.html">Profil Startup</a>
+    <a href="kontak.html">Kontak</a>
+  </div>
+
+  <div class="menu-btn" id="menuBtn">
+    <i class="fas fa-bars"></i>
+  </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-content">
+
+    <h1 id="heroText"></h1>
+
+    <p>
+      Shredded Spicy Chicken Tofu hadir dengan perpaduan ayam suwir pedas
+      dan tofu crispy yang lezat dan modern.
+    </p>
+
+    <div class="hero-btn">
+
+      <a href="menu.html" class="btn btn-primary">
+        Lihat Menu
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- BEST SELLER -->
+<section>
+
+  <div class="section-title">
+    <h2>Menu Paling Banyak Dibeli 🔥</h2>
+    <p>Favorit pelanggan kami</p>
+  </div>
+
+  <div class="best-container">
+
+    <div class="best-card">
+
+      <img src="sedang.png">
+
+      <div class="best-content">
+
+        <h3>Medium Spicy Tofu</h3>
+
+        <p>
+          Level pedas sedang dengan rasa gurih yang bikin nagih.
+        </p>
+
+        <div class="price">
+          Rp10.000
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="best-card">
+
+      <img src="ekstra.png">
+
+      <div class="best-content">
+
+        <h3>Ekstra Spicy Tofu</h3>
+
+        <p>
+          Menu favorit pecinta pedas dengan sensasi cabai maksimal.
+        </p>
+
+        <div class="price">
+          Rp12.000
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- KOTAK SARAN -->
+<section>
+
+  <div class="suggestion-box">
+
+    <h2>Kotak Saran Pelanggan 💬</h2>
+
+    <p>
+      Berikan saran terbaik kamu untuk kami.
+    </p>
+
+    <form id="suggestionForm">
+
+      <input 
+        type="text"
+        id="nama"
+        placeholder="Isi Nama"
+        required
+      >
+
+      <textarea
+        id="saran"
+        rows="5"
+        placeholder="Tulis saran kamu..."
+        required
+      ></textarea>
+
+      <button type="submit" class="btn btn-primary">
+        Kirim Saran
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- REVIEW -->
+  <div class="review-container" id="reviewContainer"></div>
+
+</section>
+
+<!-- NOTIFIKASI -->
+<div class="notif" id="notif">
+
+  <i class="fas fa-check-circle"></i>
+
+  <span id="notifText">
+    Saran berhasil dikirim
+  </span>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+  <h2>Shredded Spicy Chicken Tofu</h2>
+
+  <p>
+    Pedas, Gurih, dan Bikin Ketagihan 🔥
+  </p>
+
+  <div class="social-icons">
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/spicyshredded_chkentofu?igsh=cTEzNzZ2Y203cWVo&utm_source=qr" target="_blank">
+      <i class="fab fa-instagram"></i>
+    </a>
+  <!-- WhatsApp -->
+    <a href="https://wa.me/6283132960773" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+  </div>
+
+</footer>
+
+<!-- SCRIPT -->
+<script>
+
+const text = "Shredded Spicy Chicken Tofu 🔥";
+let index = 0;
+
+function typeEffect(){
+
+  document.getElementById("heroText").innerHTML += text.charAt(index);
+
+  index++;
+
+  if(index < text.length){
+    setTimeout(typeEffect, 80);
+  }
+
+}
+
+typeEffect();
+
+/* MENU MOBILE */
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.onclick = () => {
+  navLinks.classList.toggle('active');
+}
+
+/* FORM SARAN */
+const form = document.getElementById("suggestionForm");
+const notif = document.getElementById("notif");
+const notifText = document.getElementById("notifText");
+const reviewContainer = document.getElementById("reviewContainer");
+
+form.addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  const nama = document.getElementById("nama").value;
+  const saran = document.getElementById("saran").value;
+
+  const pesan =
+`Halo Admin 👋
+
+Nama : ${nama}
+
+Saran :
+${saran}`;
+
+  const waLink =
+`https://wa.me/6283132960773?text=${encodeURIComponent(pesan)}`;
+
+  /* BUKA WHATSAPP */
+  window.open(waLink, "_blank");
+
+  /* NOTIFIKASI */
+  notifText.innerHTML =
+  `${nama} berhasil mengirimkan saran 🎉`;
+
+  notif.classList.remove("hide");
+  notif.classList.add("show");
+
+  setTimeout(() => {
+
+    notif.classList.remove("show");
+    notif.classList.add("hide");
+
+  }, 4000);
+
+  /* TAMPILKAN REVIEW */
+  const card = document.createElement("div");
+
+  card.classList.add("review-card");
+
+  card.innerHTML = `
+
+    <div class="review-header">
+
+      <div class="review-icon">
+        ${nama.charAt(0).toUpperCase()}
+      </div>
+
+      <div>
+        <div class="review-name">
+          ${nama}
+        </div>
+
+        <small style="color:gray;">
+          Baru saja mengirim saran
+        </small>
+      </div>
+
+    </div>
+
+    <div class="review-text">
+      "${saran}"
+    </div>
+
+  `;
+
+  reviewContainer.prepend(card);
+
+  form.reset();
+
+});
+
+</script>
+
+</body>
+</html>

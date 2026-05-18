@@ -1,0 +1,467 @@
+<!-- =========================
+FILE : menu.html
+========================= -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu - Shredded Spicy Chicken Tofu</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ICON -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#fffaf7;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    nav{
+      width:100%;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:#7a1f11;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    /* LOGO */
+    .logo-container{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo-img{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid #ffb347;
+      box-shadow:0 0 15px rgba(255,179,71,0.5);
+      transition:0.4s;
+    }
+
+    .logo-img:hover{
+      transform:scale(1.08) rotate(5deg);
+    }
+
+    .logo{
+      color:white;
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .logo span{
+      color:#ffb347;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:2px;
+      background:#ffb347;
+      left:0;
+      bottom:-5px;
+      transition:0.4s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .nav-links a:hover{
+      color:#ffb347;
+    }
+
+    .menu-btn{
+      display:none;
+      color:white;
+      font-size:24px;
+      cursor:pointer;
+    }
+
+    /* HERO */
+    .hero{
+      height:50vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('background.png');
+
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:rgba(255,255,255,0.03);
+      animation:animateBg 6s linear infinite;
+    }
+
+    @keyframes animateBg{
+      0%{
+        backdrop-filter:blur(0px);
+      }
+
+      50%{
+        backdrop-filter:blur(2px);
+      }
+
+      100%{
+        backdrop-filter:blur(0px);
+      }
+    }
+
+    .hero h1{
+      font-size:60px;
+      z-index:2;
+      animation:fadeUp 1s ease;
+    }
+
+    /* MENU */
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#7a1f11;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+    }
+
+    .menu-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .menu-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+      transition:0.4s;
+    }
+
+    .menu-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .menu-card img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .menu-content{
+      padding:25px;
+    }
+
+    .menu-content h3{
+      color:#7a1f11;
+      margin-bottom:10px;
+    }
+
+    .menu-content p{
+      color:#555;
+      line-height:1.7;
+    }
+
+    .price{
+      font-size:22px;
+      color:#ff5722;
+      font-weight:700;
+      margin:15px 0;
+    }
+
+    .btn{
+      padding:12px 25px;
+      background:#ff5722;
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      display:inline-block;
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(255,87,34,0.3);
+    }
+
+    .btn:hover{
+      background:#ff784e;
+      transform:translateY(-5px);
+    }
+
+    /* FOOTER */
+    footer{
+      background:#7a1f11;
+      color:white;
+      text-align:center;
+      padding:30px;
+    }
+
+    footer p{
+      margin-top:10px;
+      color:#ddd;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:40px;
+      }
+
+      .nav-links{
+        position:absolute;
+        top:80px;
+        right:-100%;
+        background:#7a1f11;
+        width:230px;
+        flex-direction:column;
+        padding:30px;
+        transition:0.5s;
+      }
+
+      .nav-links.active{
+        right:0;
+      }
+
+      .menu-btn{
+        display:block;
+      }
+
+      .logo{
+        font-size:18px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+
+  <!-- LOGO -->
+  <div class="logo-container">
+
+    <img src="logo.png" alt="Logo Startup" class="logo-img">
+
+    <div class="logo">
+      Shredded<span>Spicychickentofu</span>
+    </div>
+
+  </div>
+
+  <!-- MENU -->
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Beranda</a>
+    <a href="menu.html">Lihat Menu</a>
+    <a href="tentang.html">Profil Startup</a>
+    <a href="kontak.html">Kontak</a>
+  </div>
+
+  <!-- MENU MOBILE -->
+  <div class="menu-btn" id="menuBtn">
+    <i class="fas fa-bars"></i>
+  </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <h1>Menu Favorit Kami 🔥</h1>
+
+</section>
+
+<!-- MENU -->
+<section>
+
+  <div class="section-title">
+    <h2>Daftar Menu</h2>
+    <p>Pilih menu terbaik favorit pelanggan kami</p>
+  </div>
+
+  <div class="menu-container">
+
+    <!-- CARD 1 -->
+    <div class="menu-card">
+
+      <img src="original.png">
+
+      <div class="menu-content">
+
+        <h3>Original Chicken Tofu</h3>
+
+        <p>
+          Ayam suwir original dengan tofu crispy premium.
+        </p>
+
+        <div class="price">
+          Rp8.000
+        </div>
+
+        <a 
+        href="https://wa.me/6283132960773?text=Halo%20Admin%20Shredded%20Spicy%20Chicken%20Tofu%20%F0%9F%91%8B%0A%0ASaya%20ingin%20memesan%20menu%20Original%20Chicken%20Tofu.%0A%0ATerima%20kasih%20%F0%9F%99%8F"
+        target="_blank"
+        class="btn">
+          Pesan Sekarang
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="menu-card">
+
+      <img src="sedang.png">
+
+      <div class="menu-content">
+
+        <h3>Medium Spicy Tofu</h3>
+
+        <p>
+          Ayam suwir medium dengan tofu crispy premium.
+        </p>
+
+        <div class="price">
+          Rp10.000
+        </div>
+
+        <a 
+        href="https://wa.me/6283132960773?text=Halo%20Admin%20Shredded%20Spicy%20Chicken%20Tofu%20%F0%9F%91%8B%0A%0ASaya%20ingin%20memesan%20menu%20Medium%20Spicy%20Tofu.%0A%0ATerima%20kasih%20%F0%9F%99%8F"
+        target="_blank"
+        class="btn">
+          Pesan Sekarang
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="menu-card">
+
+      <img src="ekstra.png">
+
+      <div class="menu-content">
+
+        <h3>Ekstra Spicy Tofu</h3>
+
+        <p>
+          Ayam suwir ekstra pedas dengan tofu crispy premium.
+        </p>
+
+        <div class="price">
+          Rp12.000
+        </div>
+
+        <a 
+        href="https://wa.me/6283132960773?text=Halo%20Admin%20Shredded%20Spicy%20Chicken%20Tofu%20%F0%9F%91%8B%0A%0ASaya%20ingin%20memesan%20menu%20Ekstra%20Spicy%20Tofu.%0A%0ATerima%20kasih%20%F0%9F%99%8F"
+        target="_blank"
+        class="btn">
+          Pesan Sekarang
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <h2>Shredded Spicy Chicken Tofu</h2>
+
+  <p>
+    Pedas, Gurih, dan Bikin Ketagihan 🔥
+  </p>
+
+</footer>
+
+<!-- SCRIPT -->
+<script>
+
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.onclick = () => {
+  navLinks.classList.toggle('active');
+}
+
+</script>
+
+</body>
+</html>
